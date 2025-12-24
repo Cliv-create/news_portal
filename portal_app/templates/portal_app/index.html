@@ -1,0 +1,20 @@
+{% extends 'portal_app/base.html' %}
+
+{% block title %}Домашняя страница - Категории{% endblock %}
+
+{% block content %}
+    <h3 class="center-align">Выберите категорию</h3>
+    
+    <div class="collection">
+        {% for category in categories %}
+            <a href="{% url 'category_detail' category.id %}" class="collection-item avatar">
+                <i class="material-icons circle teal">folder</i>
+                <span class="title"><b>{{ category.name }}</b></span>
+                <p>{{ category.description }}</p>
+                <span class="secondary-content"><i class="material-icons">send</i></span>
+            </a>
+        {% empty %}
+            <p>Категории не найдены.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
